@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía interactiva de Estructuras de Decisión y Ciclos con ejemplos en PSeInt y Python.">
+  <title>Decisiones y Ciclos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra fina de progreso de lectura de la sección actual -->
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollBar"></div></div>
+
+  <!-- ================= MENÚ LATERAL ================= -->
+  <aside id="sidebar" class="sidebar" aria-label="Menú de temas">
+    <div class="brand">
+      <h2 class="brand-title">Decisiones y Ciclos</h2>
+      <p class="brand-sub">Estructuras de decisión y repetitivas</p>
+    </div>
+    <nav class="nav" aria-label="Temas de la guía">
+      <!-- El menú se genera desde script.js a partir de las secciones -->
+      <ul id="navList" class="nav-list"></ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-progress-text"><span>Tu avance</span><span id="sideProgressText">0%</span></div>
+      <div class="meter" role="progressbar" aria-label="Avance total" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sideMeter">
+        <div class="meter-fill" id="sideMeterFill"></div>
+      </div>
+      <p class="sidebar-detail" id="sideDetail"></p>
+      <button type="button" class="link-btn" id="resetBtn">Reiniciar mi progreso</button>
+    </div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <div class="main">
+    <header class="topbar">
+      <button type="button" id="menuBtn" class="menu-btn" aria-label="Abrir menú de temas" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <div class="topbar-title" id="topbarTitle">Decisiones y Ciclos</div>
+      <div class="topbar-progress">
+        <span id="topProgressText">0%</span>
+        <div class="meter"><div class="meter-fill" id="topMeterFill"></div></div>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <noscript>
+        <div class="callout warn"><strong>Se necesita JavaScript.</strong> Activa JavaScript en tu navegador para ver la guía.</div>
+      </noscript>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-1" data-nav="¿Qué son las estructuras de decisión?" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 1</span>
+          <h1>¿Qué son las estructuras de decisión?</h1>
+          <p class="lead">Los programas no siempre hacen lo mismo: a veces deben elegir un camino.</p>
+        </header>
+<div class="card"><h2>Definición sencilla</h2><p>Una <strong>estructura de decisión</strong> permite que el programa <strong>elija qué hacer</strong> según se cumpla o no una <strong>condición</strong>. Es como una bifurcación en el camino: según la respuesta (sí o no), el programa toma un camino u otro.</p></div><div class="card"><h2>¿Por qué son importantes?</h2><p>Sin decisiones, un programa haría siempre lo mismo sin importar los datos. Con ellas puede <strong>reaccionar</strong>: aprobar o reprobar a un estudiante, permitir o negar un acceso, cobrar o no un envío. Casi todos los programas reales las usan.</p></div><h2>Ejemplos de la vida cotidiana</h2><div class="grid-3"><div class="mini"><span class="mini-label">Si llueve</span><span class="mini-value">llevo paraguas</span></div><div class="mini"><span class="mini-label">Si el semáforo está en rojo</span><span class="mini-value">me detengo</span></div><div class="mini"><span class="mini-label">Si tengo saldo</span><span class="mini-value">puedo comprar</span></div></div><div class="card"><h2>Ejemplo: aprobar o reprobar</h2><p>Si un estudiante obtiene una calificación <strong>mayor o igual a 70</strong>, aprueba; de lo contrario, reprueba.</p><p>Esta situación se representa con una <strong>condición</strong>: <code>calificacion &gt;= 70</code>. La condición solo puede ser <strong>verdadera</strong> (aprueba) o <strong>falsa</strong> (reprueba), y eso decide el camino.</p><div class="flowchart" data-flow="aprobar" data-cap="Diagrama de flujo: aprobar o reprobar"></div><div class="callout"><strong>Símbolos de los diagramas:</strong> el óvalo es inicio o fin, el paralelogramo es entrada o salida de datos, el rectángulo es un proceso (una operación) y el rombo es una decisión con salidas <em>Sí</em> y <em>No</em>.</div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-2" data-nav="Condiciones y operadores relacionales" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 2</span>
+          <h1>Condiciones y operadores relacionales</h1>
+          <p class="lead">Antes de decidir, el programa necesita saber comparar.</p>
+        </header>
+<div class="card"><h2>¿Qué es una condición?</h2><p>Una <strong>condición</strong> es una comparación entre valores. Su resultado siempre es un valor lógico: <strong>verdadero</strong> o <strong>falso</strong>. Para compararlos usamos los <strong>operadores relacionales</strong>.</p></div><div class="table-wrap"><table><caption>Operadores relacionales</caption><thead><tr><th>Operador</th><th>Significado</th><th>PSeInt</th><th>Python</th><th>Ejemplo (edad = 20)</th><th>Resultado</th></tr></thead><tbody><tr><td><code>==</code></td><td>Igual que</td><td><code>=</code></td><td><code>==</code></td><td><code>edad == 20</code></td><td>Verdadero</td></tr><tr><td><code>!=</code></td><td>Diferente de</td><td><code>&lt;&gt;</code></td><td><code>!=</code></td><td><code>edad != 20</code></td><td>Falso</td></tr><tr><td><code>&gt;</code></td><td>Mayor que</td><td><code>&gt;</code></td><td><code>&gt;</code></td><td><code>edad &gt; 18</code></td><td>Verdadero</td></tr><tr><td><code>&lt;</code></td><td>Menor que</td><td><code>&lt;</code></td><td><code>&lt;</code></td><td><code>edad &lt; 18</code></td><td>Falso</td></tr><tr><td><code>&gt;=</code></td><td>Mayor o igual que</td><td><code>&gt;=</code></td><td><code>&gt;=</code></td><td><code>edad &gt;= 20</code></td><td>Verdadero</td></tr><tr><td><code>&lt;=</code></td><td>Menor o igual que</td><td><code>&lt;=</code></td><td><code>&lt;=</code></td><td><code>edad &lt;= 19</code></td><td>Falso</td></tr></tbody></table></div><div class="callout warn"><strong>No confundas asignar con comparar.</strong> En PSeInt se asigna con <code>&lt;-</code> y se compara con <code>=</code>. En Python se asigna con <code>=</code> y se compara con <code>==</code>.</div><div class="card"><h2>Ejemplo: ¿es mayor de edad?</h2><div class="compare"><pre data-code="psc">Definir edad Como Entero
+Definir resultado Como Logico
+edad &lt;- 20
+resultado &lt;- edad &gt;= 18
+Escribir resultado</pre><pre data-code="py">edad = 20
+resultado = edad &gt;= 18
+
+print(resultado)</pre></div><pre data-code="out">PSeInt: VERDADERO
+Python: True</pre><h3>Por qué el resultado es verdadero</h3><ol class="steps"><li>Se guarda el dato <code>20</code> en la variable <code>edad</code>.</li><li>Se evalúa la comparación <code>edad &gt;= 18</code>, es decir, <code>20 &gt;= 18</code>.</li><li>Pregunta: ¿20 es mayor o igual que 18? Sí, 20 es mayor que 18.</li><li>Por eso la comparación produce <strong>verdadero</strong>, y ese valor lógico se guarda en <code>resultado</code>.</li><li>La última instrucción muestra el contenido de <code>resultado</code>.</li></ol></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-3" data-nav="Estructura Si (if)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 3</span>
+          <h1>Estructura Si (if)</h1>
+          <p class="lead">La decisión más sencilla: hacer algo solo si la condición se cumple.</p>
+        </header>
+<div class="card"><h2>Conceptos</h2><p><strong>¿Qué es?</strong> La estructura condicional simple: ejecuta un bloque de instrucciones solo si la condición es verdadera.</p><p><strong>¿Para qué sirve?</strong> Para realizar una acción opcional.</p><p><strong>¿Cómo funciona?</strong> El programa evalúa la condición. Si es verdadera, ejecuta el bloque. Si es falsa, lo salta y continúa después.</p><p><strong>¿Cuándo usarla?</strong> Cuando algo debe ocurrir solo en cierto caso y no hay una alternativa.</p></div><h2>Sintaxis</h2><div class="compare"><pre data-code="psc">Si condicion Entonces
+    instrucciones
+FinSi</pre><pre data-code="py">if condicion:
+    instrucciones</pre></div><div class="table-wrap"><table><thead><tr><th>Elemento</th><th>PSeInt</th><th>Python</th></tr></thead><tbody><tr><td>Inicio del bloque</td><td><code>Entonces</code></td><td>Dos puntos <code>:</code></td></tr><tr><td>Fin del bloque</td><td><code>FinSi</code></td><td>No hay palabra de cierre: termina cuando se acaba la indentación</td></tr><tr><td>Qué queda dentro</td><td>Lo que está entre <code>Entonces</code> y <code>FinSi</code></td><td>Las líneas con sangría (4 espacios) debajo del <code>if</code></td></tr></tbody></table></div><div class="callout warn"><strong>En Python la indentación es obligatoria.</strong> Si olvidas los dos puntos o la sangría, el programa marca un error.</div><div class="card"><h2>Ejemplo: ¿es mayor de edad?</h2><p><strong>Problema:</strong> mostrar un mensaje solo si la persona es mayor de edad.</p><div class="compare"><pre data-code="psc">Definir edad Como Entero
+edad &lt;- 20
+Si edad &gt;= 18 Entonces
+    Escribir "Eres mayor de edad"
+FinSi</pre><pre data-code="py">edad = 20
+if edad &gt;= 18:
+    print("Eres mayor de edad")</pre></div><pre data-code="out">Eres mayor de edad</pre><h3>Paso a paso</h3><ol class="steps"><li>Se guarda 20 en <code>edad</code>.</li><li>Se evalúa <code>20 &gt;= 18</code>: es verdadero.</li><li>Como es verdadero, se ejecuta el bloque y se muestra el mensaje.</li><li>Si <code>edad</code> fuera 15, la condición sería falsa y no se mostraría nada.</li></ol><div class="flowchart" data-flow="si" data-cap="Diagrama de flujo de la estructura Si"></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-4" data-nav="Estructura Si - Sino (if - else)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 4</span>
+          <h1>Estructura Si - Sino (if - else)</h1>
+          <p class="lead">Un camino cuando la condición es verdadera y otro cuando es falsa.</p>
+        </header>
+<div class="card"><h2>¿Cómo funciona?</h2><p>Con <strong>Si-Sino</strong> siempre se ejecuta un bloque: el primero si la condición es verdadera y el segundo (<code>SiNo</code> / <code>else</code>) si es falsa. Nunca se ejecutan los dos ni ninguno.</p></div><h2>Sintaxis</h2><div class="compare"><pre data-code="psc">Si condicion Entonces
+    instrucciones_si_verdadero
+SiNo
+    instrucciones_si_falso
+FinSi</pre><pre data-code="py">if condicion:
+    instrucciones_si_verdadero
+else:
+    instrucciones_si_falso</pre></div><div class="card"><h2>Ejemplo: ¿aprobó o reprobó?</h2><p><strong>Condición:</strong> calificación mayor o igual a 70 es aprobado; menor a 70 es reprobado.</p><div class="compare"><pre data-code="psc">Definir calificacion Como Real
+calificacion &lt;- 65
+Si calificacion &gt;= 70 Entonces
+    Escribir "Aprobado"
+SiNo
+    Escribir "Reprobado"
+FinSi</pre><pre data-code="py">calificacion = 65
+if calificacion &gt;= 70:
+    print("Aprobado")
+else:
+    print("Reprobado")</pre></div><pre data-code="out">Reprobado</pre><ol class="steps"><li>Se guarda 65 en <code>calificacion</code>.</li><li>Se evalúa <code>65 &gt;= 70</code>: es falso.</li><li>Como es falso, se salta el primer bloque y se ejecuta el bloque <code>SiNo</code> / <code>else</code>.</li><li>Se muestra <strong>Reprobado</strong>. Con 85 la condición sería verdadera y se mostraría Aprobado.</li></ol><div class="flowchart" data-flow="sisino" data-cap="Diagrama de flujo de Si-Sino"></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-5" data-nav="Estructura Si - Sino Si (if - elif - else)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 5</span>
+          <h1>Estructura Si - Sino Si (if - elif - else)</h1>
+          <p class="lead">Cuando hay más de dos caminos posibles.</p>
+        </header>
+<div class="card"><h2>¿Cómo funciona?</h2><p>Sirve para evaluar <strong>varias condiciones</strong>. Se revisan <strong>en orden</strong>, de arriba hacia abajo, y se ejecuta <strong>solo el primer bloque</strong> cuya condición sea verdadera. Las demás ya no se revisan.</p></div><h2>Sintaxis</h2><div class="compare"><pre data-code="psc">Si condicion1 Entonces
+    instrucciones
+SiNo
+    Si condicion2 Entonces
+        instrucciones
+    SiNo
+        instrucciones
+    FinSi
+FinSi</pre><pre data-code="py">if condicion1:
+    instrucciones
+elif condicion2:
+    instrucciones
+else:
+    instrucciones</pre></div><div class="callout"><strong>Condiciones anidadas en PSeInt.</strong> PSeInt no tiene una palabra como <code>elif</code>: la alternativa es colocar un nuevo <code>Si</code> dentro del <code>SiNo</code> (condiciones anidadas), como en el esquema de arriba. Python lo resume en una sola palabra: <code>elif</code>.</div><div class="card"><h2>Ejemplo: desempeño de un estudiante</h2><p>90 a 100: Excelente. 80 a 89: Bueno. 70 a 79: Suficiente. Menor a 70: Reprobado.</p><div class="compare"><pre data-code="psc">Definir cal Como Real
+cal &lt;- 85
+Si cal &gt;= 90 Entonces
+    Escribir "Excelente"
+SiNo
+    Si cal &gt;= 80 Entonces
+        Escribir "Bueno"
+    SiNo
+        Si cal &gt;= 70 Entonces
+            Escribir "Suficiente"
+        SiNo
+            Escribir "Reprobado"
+        FinSi
+    FinSi
+FinSi</pre><pre data-code="py">cal = 85
+if cal &gt;= 90:
+    print("Excelente")
+elif cal &gt;= 80:
+    print("Bueno")
+elif cal &gt;= 70:
+    print("Suficiente")
+else:
+    print("Reprobado")</pre></div><pre data-code="out">Bueno</pre><div class="table-wrap"><table><thead><tr><th>Condición revisada</th><th>¿Verdadera?</th><th>Qué pasa</th></tr></thead><tbody><tr><td><code>85 &gt;= 90</code></td><td>No</td><td>Se salta y revisa la siguiente</td></tr><tr><td><code>85 &gt;= 80</code></td><td>Sí</td><td>Muestra <strong>Bueno</strong></td></tr><tr><td><code>85 &gt;= 70</code></td><td>—</td><td>Ya no se revisa</td></tr><tr><td><code>else</code></td><td>—</td><td>Ya no se revisa</td></tr></tbody></table></div><div class="callout warn"><strong>El orden importa.</strong> Si pusieras primero <code>cal &gt;= 70</code>, un 95 mostraría «Suficiente», porque esa condición también es verdadera y es la primera que se cumple.</div><div class="flowchart" data-flow="elif" data-cap="Diagrama de flujo de Si-Sino Si"></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-6" data-nav="Condiciones anidadas" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 6</span>
+          <h1>Condiciones anidadas</h1>
+          <p class="lead">Una decisión que depende de otra decisión.</p>
+        </header>
+<div class="card"><h2>¿Qué son?</h2><p>Una <strong>condición anidada</strong> es una estructura de decisión colocada <strong>dentro de otra</strong>. La condición interna solo se revisa si la externa fue verdadera.</p><p><strong>¿Cuándo usarlas?</strong> Cuando la segunda pregunta solo tiene sentido si la primera se cumplió.</p></div><div class="table-wrap"><table><thead><tr><th></th><th>Si - Sino Si</th><th>Condiciones anidadas</th></tr></thead><tbody><tr><td>Idea</td><td>Varias alternativas de <strong>una misma pregunta</strong> (rangos)</td><td>Una pregunta que solo se hace si pasó la anterior</td></tr><tr><td>Ejemplo</td><td>Clasificar una calificación</td><td>Cuenta activa y después permisos</td></tr></tbody></table></div><div class="card"><h2>Ejemplo: acceso a un sistema</h2><p>1) Comprobar si la cuenta está activa. 2) Si lo está, comprobar si tiene permisos. 3) Si cumple ambas, permitir el acceso.</p><div class="compare"><pre data-code="psc">Definir activa, permisos Como Logico
+activa &lt;- Verdadero
+permisos &lt;- Verdadero
+Si activa Entonces
+    Si permisos Entonces
+        Escribir "Acceso permitido"
+    SiNo
+        Escribir "Sin permisos"
+    FinSi
+SiNo
+    Escribir "Cuenta inactiva"
+FinSi</pre><pre data-code="py">activa = True
+permisos = True
+if activa:
+    if permisos:
+        print("Acceso permitido")
+    else:
+        print("Sin permisos")
+else:
+    print("Cuenta inactiva")</pre></div><pre data-code="out">Acceso permitido</pre><ol class="steps"><li><code>activa</code> ya es un valor lógico, por eso se usa solo como condición.</li><li>Como es verdadera, se entra al bloque y se revisa <code>permisos</code>.</li><li>También es verdadera, así que se muestra <strong>Acceso permitido</strong>.</li><li>Si <code>activa</code> fuera falsa, ni siquiera se revisarían los permisos.</li></ol><div class="flowchart" data-flow="acceso" data-cap="Diagrama de flujo del acceso al sistema"></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-7" data-nav="Estructura Según (switch / match)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 7</span>
+          <h1>Estructura Según (switch / match)</h1>
+          <p class="lead">Elegir una opción entre varias posibles.</p>
+        </header>
+<div class="card"><h2>Conceptos</h2><p><strong>¿Qué es?</strong> La estructura de <strong>selección múltiple</strong>: compara una variable contra varios valores y ejecuta el bloque que coincide.</p><p><strong>¿Para qué sirve?</strong> Para menús y listas de opciones fijas.</p><p><strong>Diferencia con varias condiciones:</strong> con <code>Si-Sino Si</code> se escribe una comparación completa en cada rama; con <code>Segun</code> se escribe la variable una vez y solo se listan los valores, por lo que queda más corto y ordenado.</p></div><h2>Sintaxis</h2><div class="compare"><pre data-code="psc">Segun opcion Hacer
+    1:
+        instrucciones
+    2:
+        instrucciones
+    3:
+        instrucciones
+    De Otro Modo:
+        instrucciones
+FinSegun</pre><pre data-code="py">match opcion:
+    case 1:
+        instrucciones
+    case 2:
+        instrucciones
+    case 3:
+        instrucciones
+    case _:
+        instrucciones</pre></div><div class="callout warn"><strong>Valor por defecto:</strong> <code>De Otro Modo</code> en PSeInt y <code>case _</code> en Python atienden cualquier valor que no coincidió con las opciones anteriores. <strong>Ojo:</strong> <code>match-case</code> solo existe en Python 3.10 o superior.</div><div class="card"><h2>Ejemplo: menú de operaciones</h2><p>Menú: 1 Sumar, 2 Restar, 3 Multiplicar, 4 Dividir. Aquí solo nos enfocamos en <strong>seleccionar</strong> la opción.</p><div class="compare"><pre data-code="psc">Definir opcion Como Entero
+opcion &lt;- 2
+Segun opcion Hacer
+    1:
+        Escribir "Sumar"
+    2:
+        Escribir "Restar"
+    3:
+        Escribir "Multiplicar"
+    4:
+        Escribir "Dividir"
+    De Otro Modo:
+        Escribir "Opción no válida"
+FinSegun</pre><pre data-code="py">opcion = 2
+match opcion:
+    case 1:
+        print("Sumar")
+    case 2:
+        print("Restar")
+    case 3:
+        print("Multiplicar")
+    case 4:
+        print("Dividir")
+    case _:
+        print("Opción no válida")</pre></div><pre data-code="out">Restar</pre><ol class="steps"><li>Se guarda 2 en <code>opcion</code>.</li><li>El programa compara <code>opcion</code> con 1: no coincide. Luego con 2: sí coincide.</li><li>Se ejecuta solo ese bloque y se muestra <strong>Restar</strong>.</li><li>Con un valor como 7, ningún caso coincide y se ejecuta <code>De Otro Modo</code> / <code>case _</code>.</li></ol></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-8" data-nav="¿Qué son los ciclos?" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 8</span>
+          <h1>¿Qué son los ciclos?</h1>
+          <p class="lead">Cómo repetir instrucciones sin escribirlas una y otra vez.</p>
+        </header>
+<div class="card"><h2>Definición sencilla</h2><p>Una <strong>estructura repetitiva</strong> o <strong>ciclo</strong> ejecuta varias veces un mismo bloque de instrucciones. Sirve para evitar escribir lo mismo muchas veces y para repetir tareas hasta cumplir un objetivo.</p></div><h2>Ejemplos de la vida cotidiana</h2><div class="grid-3"><div class="mini"><span class="mini-label">Lavar platos</span><span class="mini-value">mientras queden sucios</span></div><div class="mini"><span class="mini-label">Dar 10 vueltas</span><span class="mini-value">una vuelta a la vez</span></div><div class="mini"><span class="mini-label">Intentar abrir</span><span class="mini-value">hasta que abra</span></div></div><div class="card"><h2>Ejemplo: mostrar del 1 al 5</h2><p>Sin ciclo habría que escribir cinco instrucciones independientes. Con un ciclo basta con una (más adelante veremos cada tipo de ciclo):</p><div class="compare"><pre data-code="psc">Escribir 1
+Escribir 2
+Escribir 3
+Escribir 4
+Escribir 5</pre><pre data-code="py">print(1)
+print(2)
+print(3)
+print(4)
+print(5)</pre></div><div class="compare"><pre data-code="psc">Para i &lt;- 1 Hasta 5 Con Paso 1 Hacer
+    Escribir i
+FinPara</pre><pre data-code="py">for i in range(1, 6):
+    print(i)</pre></div><pre data-code="out">1
+2
+3
+4
+5</pre><div class="callout"><strong>Ventaja:</strong> imagina mostrar hasta el 1000. Sin ciclo serían mil líneas; con ciclo, solo cambias un número.</div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-9" data-nav="Ciclo Mientras (while)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 9</span>
+          <h1>Ciclo Mientras (while)</h1>
+          <p class="lead">Repetir mientras una condición siga siendo verdadera.</p>
+        </header>
+<div class="card"><h2>Conceptos</h2><p><strong>¿Qué es?</strong> Un ciclo que repite su bloque <strong>mientras</strong> la condición sea verdadera.</p><p><strong>¿Para qué sirve? ¿Cuándo usarlo?</strong> Cuando no sabes de antemano cuántas veces habrá que repetir.</p><p><strong>¿Cómo funciona?</strong> La condición se evalúa <strong>antes</strong> de ejecutar el bloque. Si es falsa desde el inicio, el bloque <strong>no se ejecuta ni una vez</strong>.</p></div><h2>Sintaxis</h2><div class="compare"><pre data-code="psc">Mientras condicion Hacer
+    instrucciones
+FinMientras</pre><pre data-code="py">while condicion:
+    instrucciones</pre></div><div class="card"><h2>Ejemplo: números del 1 al 5</h2><div class="compare"><pre data-code="psc">Definir i Como Entero
+i &lt;- 1
+Mientras i &lt;= 5 Hacer
+    Escribir i
+    i &lt;- i + 1
+FinMientras</pre><pre data-code="py">i = 1
+while i &lt;= 5:
+    print(i)
+    i = i + 1</pre></div><pre data-code="out">1
+2
+3
+4
+5</pre><h3>Paso a paso</h3><ol class="steps"><li><strong>Inicialización:</strong> <code>i</code> empieza en 1.</li><li><strong>Evaluación:</strong> se pregunta si <code>i &lt;= 5</code>.</li><li><strong>Ejecución:</strong> si es verdadera, se muestra <code>i</code>.</li><li><strong>Actualización:</strong> <code>i</code> aumenta en 1 y se vuelve a evaluar.</li><li><strong>Finalización:</strong> cuando <code>i</code> vale 6, la condición es falsa y el ciclo termina.</li></ol><div class="table-wrap"><table><caption>Cambio del contador</caption><thead><tr><th>Repetición</th><th>Valor de i al evaluar</th><th>¿i &lt;= 5?</th><th>Muestra</th><th>i después</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>Sí</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>Sí</td><td>2</td><td>3</td></tr><tr><td>3</td><td>3</td><td>Sí</td><td>3</td><td>4</td></tr><tr><td>4</td><td>4</td><td>Sí</td><td>4</td><td>5</td></tr><tr><td>5</td><td>5</td><td>Sí</td><td>5</td><td>6</td></tr><tr><td>—</td><td>6</td><td>No</td><td>El ciclo termina</td><td>—</td></tr></tbody></table></div><div class="flowchart" data-flow="mientras" data-cap="Diagrama de flujo del ciclo Mientras"></div></div><div class="callout"><strong>Si la condición es falsa desde el inicio:</strong> con <code>i &lt;- 10</code> la condición <code>i &lt;= 5</code> ya es falsa, así que el bloque no se ejecuta ni una vez.</div><div class="callout warn"><strong>Cuidado con el ciclo infinito.</strong> Si olvidas actualizar <code>i</code>, la condición nunca se vuelve falsa y el programa no termina.</div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-10" data-nav="Ciclo Repetir - Hasta Que (do-while)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 10</span>
+          <h1>Ciclo Repetir - Hasta Que (do-while)</h1>
+          <p class="lead">Un ciclo que siempre se ejecuta al menos una vez.</p>
+        </header>
+<div class="card"><h2>Conceptos</h2><p><strong>¿Qué es?</strong> Un ciclo que ejecuta el bloque y <strong>después</strong> revisa la condición. Repite <strong>hasta que</strong> la condición sea verdadera.</p><p><strong>¿Para qué sirve?</strong> Para acciones que deben ocurrir <strong>al menos una vez</strong>, como mostrar un menú o hacer un intento.</p></div><div class="table-wrap"><table><thead><tr><th></th><th>Mientras</th><th>Repetir - Hasta Que</th></tr></thead><tbody><tr><td>Cuándo revisa</td><td>Antes de ejecutar</td><td>Después de ejecutar</td></tr><tr><td>Mínimo de ejecuciones</td><td>0 (puede no ejecutarse)</td><td>1 (siempre una vez)</td></tr><tr><td>Repite</td><td>Mientras la condición sea <strong>verdadera</strong></td><td>Hasta que la condición sea <strong>verdadera</strong></td></tr></tbody></table></div><h2>Sintaxis</h2><pre data-code="psc">Repetir
+    instrucciones
+Hasta Que condicion</pre><div class="card"><h2>Python no tiene do-while</h2><p>Python no incluye una estructura <code>do-while</code>, pero podemos <strong>simularla</strong> con <code>while True</code> y <code>break</code>:</p><pre data-code="py">while True:
+    instrucciones
+
+    if condicion:
+        break</pre><ol class="steps"><li><code>while True:</code> crea un ciclo que se repite siempre (la condición <code>True</code> nunca es falsa).</li><li>Las instrucciones se ejecutan primero, así que corren al menos una vez.</li><li><code>if condicion:</code> revisa al final si ya se cumplió la condición de salida.</li><li><code>break</code> rompe el ciclo y el programa continúa después de él.</li></ol></div><div class="card"><h2>Ejemplo: intentos hasta llegar a 3</h2><p>Simulamos intentos con un contador, sin usar el teclado.</p><div class="compare"><pre data-code="psc">Definir intento Como Entero
+intento &lt;- 0
+Repetir
+    intento &lt;- intento + 1
+    Escribir "Intento ", intento
+Hasta Que intento = 3</pre><pre data-code="py">intento = 0
+while True:
+    intento = intento + 1
+    print("Intento", intento)
+    if intento == 3:
+        break</pre></div><pre data-code="out">Intento 1
+Intento 2
+Intento 3</pre><ol class="steps"><li><code>intento</code> empieza en 0.</li><li>Se ejecuta el bloque: <code>intento</code> pasa a 1 y se muestra «Intento 1».</li><li>Se revisa la condición <code>intento = 3</code>: es falsa, así que se repite.</li><li>Se repite hasta que <code>intento</code> vale 3. La condición es verdadera y el ciclo termina.</li></ol><div class="flowchart" data-flow="repetir" data-cap="Diagrama de flujo de Repetir - Hasta Que"></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-11" data-nav="Ciclo Para (for)" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 11</span>
+          <h1>Ciclo Para (for)</h1>
+          <p class="lead">Repetir un número conocido de veces.</p>
+        </header>
+<div class="card"><h2>Conceptos</h2><p><strong>¿Qué es?</strong> Un ciclo que lleva su propio contador y repite el bloque un número definido de veces.</p><p><strong>¿Cuándo usarlo?</strong> Cuando sabes cuántas repeticiones necesitas (del 1 al 10, por ejemplo).</p><p><strong>Diferencia con Mientras:</strong> en <code>Mientras</code> escribes la inicialización, la condición y la actualización por separado; en <code>Para</code> las tres quedan reunidas en una sola línea.</p></div><h2>Sintaxis</h2><div class="compare"><pre data-code="psc">Para contador &lt;- inicio Hasta final Con Paso incremento Hacer
+    instrucciones
+FinPara</pre><pre data-code="py">for contador in range(inicio, final, incremento):
+    instrucciones</pre></div><div class="table-wrap"><table><thead><tr><th>Parte</th><th>Qué es</th></tr></thead><tbody><tr><td>Variable contador</td><td>Variable que cambia en cada repetición (<code>i</code>)</td></tr><tr><td>Valor inicial</td><td>Con qué número empieza</td></tr><tr><td>Valor final</td><td>Hasta dónde llega</td></tr><tr><td>Incremento</td><td>Cuánto aumenta en cada vuelta (si se omite, es 1)</td></tr></tbody></table></div><div class="card"><h2>¿Cómo funciona range()?</h2><div class="table-wrap"><table><thead><tr><th>Instrucción</th><th>Genera</th></tr></thead><tbody><tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td></tr><tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td></tr><tr><td><code>range(1, 11, 2)</code></td><td>1, 3, 5, 7, 9</td></tr></tbody></table></div><div class="callout warn"><strong>El límite superior no se incluye.</strong> Para llegar al 10 se escribe <code>range(1, 11)</code>.</div></div><div class="card"><h2>Ejemplo: números del 1 al 10</h2><div class="compare"><pre data-code="psc">Definir i Como Entero
+Para i &lt;- 1 Hasta 10 Con Paso 1 Hacer
+    Escribir i
+FinPara</pre><pre data-code="py">for i in range(1, 11):
+    print(i)</pre></div><pre data-code="out">1
+2
+3
+...
+10</pre><ol class="steps"><li><code>i</code> empieza en 1 y se muestra.</li><li>Termina la repetición: <code>i</code> aumenta en 1 automáticamente.</li><li>Se repite con 2, 3, 4... hasta mostrar el 10.</li><li>Al pasar del límite el ciclo termina. En total son <strong>10 repeticiones</strong>.</li></ol><div class="flowchart" data-flow="para" data-cap="Diagrama de flujo del ciclo Para"></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="tema-12" data-nav="Ciclos anidados" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Tema 12</span>
+          <h1>Ciclos anidados</h1>
+          <p class="lead">Un ciclo dentro de otro ciclo.</p>
+        </header>
+<div class="card"><h2>Conceptos</h2><p><strong>¿Qué son?</strong> Un ciclo colocado dentro de otro. <strong>El ciclo interno se ejecuta completo por cada repetición del ciclo externo.</strong></p><p><strong>¿Para qué sirven?</strong> Para tablas, cuadrículas y combinaciones. Analogía: las manecillas de un reloj; por cada vuelta de la hora, el minutero da una vuelta completa.</p></div><div class="card"><h2>Ejemplo: tabla de multiplicar con ciclos anidados</h2><p>Mostramos las tablas del 1 al 3, cada una con multiplicadores del 1 al 3.</p><div class="compare"><pre data-code="psc">Definir i, j Como Entero
+Para i &lt;- 1 Hasta 3 Con Paso 1 Hacer
+    Para j &lt;- 1 Hasta 3 Con Paso 1 Hacer
+        Escribir i, " x ", j, " = ", i * j
+    FinPara
+FinPara</pre><pre data-code="py">for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, "x", j, "=", i * j)</pre></div><pre data-code="out">1 x 1 = 1
+1 x 2 = 2
+1 x 3 = 3
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+3 x 1 = 3
+3 x 2 = 6
+3 x 3 = 9</pre><h3>Representación visual de las iteraciones</h3><div class="table-wrap"><table><thead><tr><th>i (ciclo externo)</th><th>j (ciclo interno)</th><th>Se muestra</th></tr></thead><tbody><tr><td>1</td><td>1, 2, 3</td><td>1x1=1, 1x2=2, 1x3=3</td></tr><tr><td>2</td><td>1, 2, 3</td><td>2x1=2, 2x2=4, 2x3=6</td></tr><tr><td>3</td><td>1, 2, 3</td><td>3x1=3, 3x2=6, 3x3=9</td></tr></tbody></table></div><ol class="steps"><li><code>i</code> vale 1 y entra al ciclo interno.</li><li><code>j</code> recorre 1, 2 y 3 completos; se muestran tres resultados.</li><li>Termina el ciclo interno, <code>i</code> pasa a 2 y <code>j</code> <strong>vuelve a empezar</strong> en 1.</li><li>Así hasta que <code>i</code> pasa de 3. Total: 3 x 3 = <strong>9 ejecuciones</strong> de la instrucción interna.</li></ol><div class="flowchart" data-flow="anidado" data-cap="Diagrama de flujo de ciclos anidados"></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="comparacion" data-nav="Comparación de estructuras" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Resumen</span>
+          <h1>Comparación de estructuras</h1>
+          <p class="lead">Todas las estructuras reunidas, con PSeInt y Python lado a lado.</p>
+        </header>
+<div class="card"><h2>Estructuras de decisión</h2><div class="table-wrap"><table><thead><tr><th>Estructura</th><th>PSeInt</th><th>Python</th><th>Cuándo conviene</th></tr></thead><tbody><tr><td>Simple</td><td><code>Si ... FinSi</code></td><td><code>if</code></td><td>Una acción opcional</td></tr><tr><td>Doble</td><td><code>Si ... SiNo ... FinSi</code></td><td><code>if / else</code></td><td>Dos caminos</td></tr><tr><td>Múltiple</td><td><code>SiNo Si</code> anidados</td><td><code>if / elif / else</code></td><td>Varias condiciones o rangos</td></tr><tr><td>Selección</td><td><code>Segun ... FinSegun</code></td><td><code>match / case</code></td><td>Elegir entre opciones fijas, como un menú</td></tr></tbody></table></div></div><div class="card"><h2>Ciclos</h2><div class="table-wrap"><table><thead><tr><th>Estructura</th><th>PSeInt</th><th>Python</th><th>Cuándo conviene</th></tr></thead><tbody><tr><td>Mientras</td><td><code>Mientras ... FinMientras</code></td><td><code>while</code></td><td>No se sabe cuántas veces; puede no ejecutarse</td></tr><tr><td>Repetir</td><td><code>Repetir ... Hasta Que</code></td><td><code>while True</code> + <code>break</code></td><td>Debe ejecutarse al menos una vez</td></tr><tr><td>Para</td><td><code>Para ... FinPara</code></td><td><code>for ... in range()</code></td><td>Se conoce el número de repeticiones</td></tr><tr><td>Anidados</td><td>Ciclo dentro de ciclo</td><td>Ciclo dentro de ciclo</td><td>Tablas y cuadrículas</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- =====  ===== -->
+      <section class="panel" id="ejemplos" data-nav="Ejemplos prácticos integradores" data-kind="topic">
+        <header class="panel-head">
+          <span class="eyebrow">Ejemplos</span>
+          <h1>Ejemplos prácticos integradores</h1>
+          <p class="lead">Problemas completos que combinan decisiones y ciclos.</p>
+        </header>
+<div class="card"><h2>Ejemplo 1. Número positivo, negativo o cero</h2><p><strong>Problema:</strong> Clasificar un número.</p><p><strong>Lógica:</strong> Se comprueba primero si es mayor que 0; si no, si es menor que 0; si ninguna se cumple, es cero.</p><div class="compare"><pre data-code="psc">Definir n Como Entero
+n &lt;- -4
+Si n &gt; 0 Entonces
+    Escribir "Positivo"
+SiNo
+    Si n &lt; 0 Entonces
+        Escribir "Negativo"
+    SiNo
+        Escribir "Cero"
+    FinSi
+FinSi</pre><pre data-code="py">n = -4
+if n &gt; 0:
+    print("Positivo")
+elif n &lt; 0:
+    print("Negativo")
+else:
+    print("Cero")</pre></div><pre data-code="out">Negativo</pre><h3>Explicación paso a paso</h3><ol class="steps"><li><code>-4 &gt; 0</code> es falso.</li><li><code>-4 &lt; 0</code> es verdadero.</li><li>Se muestra Negativo y el resto no se revisa.</li></ol><div class="flowchart" data-flow="pnc" data-cap="Diagrama de flujo del ejemplo 1"></div></div><div class="card"><h2>Ejemplo 2. Clasificación de calificaciones</h2><p><strong>Problema:</strong> Clasificar una calificación como excelente, bueno, suficiente o reprobado.</p><p><strong>Lógica:</strong> Se revisan los rangos de mayor a menor con Si-Sino Si (ver Tema 5).</p><div class="compare"><pre data-code="psc">Definir cal Como Real
+cal &lt;- 72
+Si cal &gt;= 90 Entonces
+    Escribir "Excelente"
+SiNo
+    Si cal &gt;= 80 Entonces
+        Escribir "Bueno"
+    SiNo
+        Si cal &gt;= 70 Entonces
+            Escribir "Suficiente"
+        SiNo
+            Escribir "Reprobado"
+        FinSi
+    FinSi
+FinSi</pre><pre data-code="py">cal = 72
+if cal &gt;= 90:
+    print("Excelente")
+elif cal &gt;= 80:
+    print("Bueno")
+elif cal &gt;= 70:
+    print("Suficiente")
+else:
+    print("Reprobado")</pre></div><pre data-code="out">Suficiente</pre><h3>Explicación paso a paso</h3><ol class="steps"><li>72 no es mayor o igual a 90.</li><li>72 no es mayor o igual a 80.</li><li>72 sí es mayor o igual a 70: se muestra Suficiente.</li></ol></div><div class="card"><h2>Ejemplo 3. Menú de opciones</h2><p><strong>Problema:</strong> Realizar la operación elegida con a = 12 y b = 4.</p><p><strong>Lógica:</strong> Una selección múltiple evalúa la opción y ejecuta solo el caso que coincide.</p><div class="compare"><pre data-code="psc">Definir opcion, a, b Como Entero
+a &lt;- 12
+b &lt;- 4
+opcion &lt;- 3
+Segun opcion Hacer
+    1:
+        Escribir a + b
+    2:
+        Escribir a - b
+    3:
+        Escribir a * b
+    4:
+        Escribir a / b
+    De Otro Modo:
+        Escribir "Opción no válida"
+FinSegun</pre><pre data-code="py">a = 12
+b = 4
+opcion = 3
+match opcion:
+    case 1:
+        print(a + b)
+    case 2:
+        print(a - b)
+    case 3:
+        print(a * b)
+    case 4:
+        print(a / b)
+    case _:
+        print("Opción no válida")</pre></div><pre data-code="out">48</pre><h3>Explicación paso a paso</h3><ol class="steps"><li>Se guardan a, b y la opción elegida (3).</li><li>La opción 3 coincide con el tercer caso.</li><li>Se calcula 12 * 4 y se muestra 48.</li></ol></div><div class="card"><h2>Ejemplo 4. Contador numérico</h2><p><strong>Problema:</strong> Mostrar del 1 al 20 con el ciclo Para.</p><p><strong>Lógica:</strong> Se sabe cuántas veces repetir, así que Para es lo ideal.</p><div class="compare"><pre data-code="psc">Definir i Como Entero
+Para i &lt;- 1 Hasta 20 Con Paso 1 Hacer
+    Escribir i
+FinPara</pre><pre data-code="py">for i in range(1, 21):
+    print(i)</pre></div><pre data-code="out">1
+2
+3
+...
+20</pre><h3>Explicación paso a paso</h3><ol class="steps"><li><code>i</code> empieza en 1.</li><li>Se muestra y aumenta en cada vuelta.</li><li>En Python se escribe <code>range(1, 21)</code> porque el 21 no se incluye.</li></ol></div><div class="card"><h2>Ejemplo 5. Tabla de multiplicar</h2><p><strong>Problema:</strong> Generar la tabla del 7.</p><p><strong>Lógica:</strong> Un ciclo Para recorre los multiplicadores del 1 al 10.</p><div class="compare"><pre data-code="psc">Definir n, i Como Entero
+n &lt;- 7
+Para i &lt;- 1 Hasta 10 Con Paso 1 Hacer
+    Escribir n, " x ", i, " = ", n * i
+FinPara</pre><pre data-code="py">n = 7
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)</pre></div><pre data-code="out">7 x 1 = 7
+7 x 2 = 14
+...
+7 x 10 = 70</pre><h3>Explicación paso a paso</h3><ol class="steps"><li><code>n</code> guarda el número de la tabla (7).</li><li><code>i</code> toma los valores del 1 al 10.</li><li>En cada vuelta se muestra la multiplicación de <code>n</code> por <code>i</code>.</li></ol></div><div class="card"><h2>Ejemplo 6. Menú repetitivo</h2><p><strong>Problema:</strong> Mostrar un menú varias veces y salir con la opción 4.</p><p><strong>Lógica:</strong> Un ciclo Repetir mantiene vivo el menú (se ejecuta al menos una vez) y Según elige la acción. Para no usar el teclado, la opción se simula con un contador.</p><div class="compare"><pre data-code="psc">Definir paso, opcion Como Entero
+paso &lt;- 0
+Repetir
+    paso &lt;- paso + 1
+    opcion &lt;- paso
+    Segun opcion Hacer
+        1:
+            Escribir "Sumar"
+        2:
+            Escribir "Restar"
+        3:
+            Escribir "Multiplicar"
+        4:
+            Escribir "Saliendo..."
+    FinSegun
+Hasta Que opcion = 4</pre><pre data-code="py">paso = 0
+while True:
+    paso = paso + 1
+    opcion = paso
+    match opcion:
+        case 1:
+            print("Sumar")
+        case 2:
+            print("Restar")
+        case 3:
+            print("Multiplicar")
+        case 4:
+            print("Saliendo...")
+    if opcion == 4:
+        break</pre></div><pre data-code="out">Sumar
+Restar
+Multiplicar
+Saliendo...</pre><h3>Explicación paso a paso</h3><ol class="steps"><li>En cada vuelta <code>paso</code> aumenta y simula la opción elegida.</li><li>Según ejecuta la acción de esa opción.</li><li>Al final se revisa la salida: si <code>opcion</code> es 4, el ciclo termina.</li><li>En un programa real, <code>opcion</code> vendría del teclado con <code>Leer</code> / <code>input</code>.</li></ol><div class="flowchart" data-flow="menu" data-cap="Diagrama de flujo del ejemplo 6"></div></div><div class="card"><h2>Ejemplo 7. Control de intentos</h2><p><strong>Problema:</strong> Permitir hasta tres intentos para adivinar el número secreto (2).</p><p><strong>Lógica:</strong> Un Mientras repite mientras queden intentos <strong>y</strong> no se haya acertado. En PSeInt <code>Y</code> y en Python <code>and</code> exigen que <strong>ambas</strong> condiciones sean verdaderas. Dentro, un Si-Sino da el mensaje.</p><div class="compare"><pre data-code="psc">Definir intentos, secreto Como Entero
+Definir acerto Como Logico
+intentos &lt;- 0
+secreto &lt;- 2
+acerto &lt;- Falso
+Mientras intentos &lt; 3 Y acerto = Falso Hacer
+    intentos &lt;- intentos + 1
+    Si intentos = secreto Entonces
+        Escribir "Correcto en el intento ", intentos
+        acerto &lt;- Verdadero
+    SiNo
+        Escribir "Intento ", intentos, " incorrecto"
+    FinSi
+FinMientras
+Si acerto = Falso Entonces
+    Escribir "Sin intentos"
+FinSi</pre><pre data-code="py">intentos = 0
+secreto = 2
+acerto = False
+while intentos &lt; 3 and acerto == False:
+    intentos = intentos + 1
+    if intentos == secreto:
+        print("Correcto en el intento", intentos)
+        acerto = True
+    else:
+        print("Intento", intentos, "incorrecto")
+if acerto == False:
+    print("Sin intentos")</pre></div><pre data-code="out">Intento 1 incorrecto
+Correcto en el intento 2</pre><h3>Explicación paso a paso</h3><ol class="steps"><li>El intento número 1 se compara con el secreto (2): es incorrecto.</li><li>En la siguiente vuelta, el intento 2 coincide: se muestra el mensaje de éxito y <code>acerto</code> pasa a verdadero.</li><li>La condición del ciclo ya no se cumple y termina.</li><li>Si nunca acertara, el ciclo terminaría a los 3 intentos y se mostraría «Sin intentos».</li></ol><div class="flowchart" data-flow="intentos" data-cap="Diagrama de flujo del ejemplo 7"></div></div>
+      </section>
+
+      <section class="panel" id="ejercicios" data-nav="Ejercicios de práctica" data-kind="exercises">
+        <header class="panel-head">
+          <span class="eyebrow">Práctica</span>
+          <h1>Ejercicios de práctica</h1>
+          <p class="lead">Hay tres niveles: comprensión, aplicación y retos prácticos. Todos los ejercicios son de opción múltiple.</p>
+        </header>
+        <div class="callout">
+          <strong>Cómo funciona:</strong> lee el ejercicio, elige una opción y pulsa <em>Comprobar respuesta</em>. Si aciertas, se marca como completado. La solución con su explicación está oculta y solo aparece si pulsas <em>Ver solución</em>. También puedes marcarlo como completado manualmente. Tus avances se guardan en este navegador.
+        </div>
+        <p id="exerciseSummary" class="muted"></p>
+        <div id="exerciseList"></div>
+      </section>
+
+      <!-- =====================================================
+           EVALUACIÓN FINAL (se genera desde script.js)
+           ===================================================== -->
+      <section class="panel" id="evaluacion" data-nav="Evaluación final" data-kind="quiz">
+        <header class="panel-head">
+          <span class="eyebrow">Evaluación</span>
+          <h1>Evaluación final</h1>
+          <p class="lead">Responde las preguntas de opción múltiple para comprobar lo que aprendiste.</p>
+        </header>
+        <p id="quizSummary" class="muted"></p>
+        <div id="quizBox"></div>
+      </section>
+
+      <!-- ================= NAVEGACIÓN ENTRE SECCIONES ================= -->
+      <nav class="pager" aria-label="Navegación entre secciones">
+        <button type="button" class="btn" id="prevBtn">← Anterior</button>
+        <div class="pager-mid">
+          <button type="button" class="btn btn-done" id="doneBtn">Marcar tema como completado</button>
+          <span class="muted small" id="pagerInfo"></span>
+        </div>
+        <button type="button" class="btn btn-primary" id="nextBtn">Siguiente →</button>
+      </nav>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
